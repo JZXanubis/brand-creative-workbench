@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌图文创作工作台</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="data:,"><body>
+<header><img id="brandMark" hidden alt=""><strong>品牌图文创作工作台 <small style="color:#cbc2a5">2.2</small></strong><select id="brand" aria-label="当前品牌"></select><span class="spacer"></span>
+<button id="projects">项目库</button><button id="new">＋ 新建</button><button id="undo">↶ 撤销</button><button id="save">保存版本</button>
+<button id="models">模型与接口设置</button><button id="designer">转给设计师精修</button><button id="export">一键导出发布包</button></header>
+<main>
+<aside id="left"><section id="summary"></section>
+<nav>
+<div><button id="plan">① 放需求<span>›</span></button><div class="steps"><button id="brief">Word 与原文核对</button></div></div>
+<div><button id="ideas">② 找参考与配图<span>›</span></button><div class="steps"><button id="refs">品牌参考库</button><button id="media">摄影素材</button><button id="catalog">按形态找图</button></div></div>
+<div><button id="fine">③ 出图与微调<span>›</span></button><div class="steps"><button id="produce">逐页制作</button><button id="plog">实拍快发</button><button id="versions">审改与版本</button><button id="brandEdit">品牌设置</button></div></div>
+<div><button id="write">④ 写文案 / 发稿或转设计师<span>›</span></button><div class="steps"><button id="feed">小红书首页效果</button></div></div>
+</nav><div id="facts"></div><footer>●　<span id="runtime">本地安全运行中</span></footer></aside>
+<article><div class="bar" id="tools"></div><div id="stage"></div><div id="status"></div><div id="strip"></div><div id="speak"></div></article>
+<aside id="right"></aside>
+</main><dialog id="overlay"><div class="bar"><b id="mt"></b><span class="spacer"></span><button id="close">关闭　×</button></div><div id="modal"></div></dialog>
+<dialog id="question"><form method="dialog"><h3></h3><input class="full"><div class="row"><button type="button">取消</button><button value="yes" class="primary">确定</button></div></form></dialog>
+<div id="toast" hidden></div><script type="module" src="/app.js"></script></body></html>
