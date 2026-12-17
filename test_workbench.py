@@ -83,6 +83,29 @@ class Workbench(unittest.TestCase):
                 im, _ = server.render(p, 0, export=True)
                 self.assertEqual(im.size, size)
 
+    def test_collage_layers(self):
+        import sources
+        p = text_project()
+        q = p["pages"][0]
+        q.update(kind=6, style="collage", slots=[])
+        q["layout"][p["ratio"]]["style"] = "collage"
+        for color in ("#174b3b", "#f5e9c8"):
+            buf = io.BytesIO()
+            Image.new("RGB", (240, 160), color).save(buf, "PNG")
+            asset = studio.ingest(buf.getvalue())
+            p["assets"].append(dict(asset, checked=True, name="PNG"))
+            q["slots"].append(dict(id=asset["id"], x=50, y=50, zoom=100))
+        packet = io.BytesIO(designer.bundle(p))
+        page = source_audit.packet(packet)["pages"][0]
+        self.assertEqual(page["compositeMax"], 0)
+        self.assertGreaterEqual(len(page["layers"]), 4)
+        with self.assertRaisesRegex(ValueError, "未独立分层"):
+            sources.build_page(p, 0, None, {}, [
+                dict(type="text", key="title"),
+                dict(type="photo", key="slot1"),
+                dict(type="photo", key="slot1"),
+            ])
+
     def test_handoff(self):
         p = text_project()
         source = io.BytesIO(designer.bundle(p))

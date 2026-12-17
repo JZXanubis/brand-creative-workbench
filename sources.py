@@ -168,7 +168,7 @@ def svg(image,layers):
 def _group(record):
     kind,key=record['type'],record.get('key','')
     if kind=='text':
-        if key in ('theme','title','number','main','headline'):
+        if key in ('theme','title','number','unit','main','headline'):
             return 5
         if key in ('date','place','info','details','location','time'):
             return 7
@@ -410,6 +410,7 @@ def build_page(p,i,im,info,records):
             not any(t['type']=='text' for t in records)):
         raise ValueError('缺少文字绘制记录，无法交接可编辑文字')
     if q['layout'][ratio].get('style')=='collage' and not direct and q.get('core')!='C':
-        if len(q.get('slots') or []) not in (2,3) or sum(t['type']=='photo' for t in records)<len(q['slots']):
+        slots=[t.get('key') for t in records if t['type']=='photo' and t.get('key','').startswith('slot')]
+        if len(q.get('slots') or []) not in (2,3) or slots!=[f'slot{n+1}' for n in range(len(q['slots']))]:
             raise ValueError('部分拼版照片未独立分层')
     return build(im,records)
